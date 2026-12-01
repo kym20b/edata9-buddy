@@ -1,41 +1,33 @@
 {
   "session": "W6-목",
-  "title": "판정 규칙: 결과를 보기 전에 정하고, 따로 다시 세는 검산 팀원을 둔다",
-  "capture": "판정기의 EXP-002 판정 화면 · 통계검산관.md · 7절 검산 보고서의 첫 표",
+  "title": "실험 판정을 Claude에게 맡겨 세우고, 서브에이전트에게 독립 검증을 맡긴다",
+  "capture": "«실험 현황» 페이지 · .claude/agents/통계검산관.md · 기술 6 검증 보고서의 첫 문단",
   "tiers": {
     "기본": {
-      "label": "판정기 목업 · 기준값 그대로 · 서브에이전트 통계검산관",
+      "label": "experiments.py · 실험 레지스트리 · 서브에이전트 통계검산관",
       "checks": [
         {
           "type": "exists",
-          "path": "w6-ab-judge/judge.js",
-          "label": "w6-ab-judge/judge.js 가 없다 — 목업 zip을 C:\\edata9-work\\w6-ab-judge 에 푼다"
+          "path": "my-analytics*/pipeline/experiments.py",
+          "label": "pipeline/experiments.py 가 없다 — 교안 기술 1(내 폴더에 실험 테이블이 없으면 통신사 견본 폴더에서)"
         },
         {
-          "type": "contains",
-          "path": "w6-ab-judge/rules.json",
-          "text": "\"srm_p\": 0.001",
-          "label": "rules.json 의 srm_p 가 0.001 이 아니다 — 4절은 계산만, 파일은 되돌린다"
+          "type": "exists",
+          "path": "my-analytics*/rules/experiments.yaml",
+          "label": "rules/experiments.yaml 이 없다 — 교안 기술 1(수요일 기술 5에서 처음 만든다)"
         },
         {
-          "type": "contains",
-          "path": "w6-ab-judge/.claude/agents/통계검산관.md",
-          "text": "name: 통계검산관",
-          "label": "w6-ab-judge/.claude/agents/통계검산관.md 가 없거나 name 줄이 없다 — 교안 6절"
-        },
-        {
-          "type": "contains",
-          "path": "w6-ab-judge/.claude/agents/통계검산관.md",
-          "text": "metric-dictionary",
-          "label": "통계검산관이 원본(metric-dictionary)을 읽게 적혀 있지 않다 — 교안 6절"
+          "type": "exists",
+          "path": "my-analytics*/.claude/agents/통계검산관.md",
+          "label": ".claude/agents/통계검산관.md 가 없다 — 교안 기술 3(권한 요청에서 Yes)"
         }
       ]
     },
     "도전": {
-      "self": "7절에서 정한 정의를 통계검산관 파일의 «정의를 먼저 적고 센다»에 넣고 EXP-002만 다시 검산했다"
+      "self": "통계검산관이 가드레일 지표와 노벨티 효과도 다시 세게 범위를 넓히고, 새 대화에서 다시 불러 «검산하지 않은 것»이 줄었는지 확인했다"
     },
     "고수": {
-      "self": "노션 가설에 «판정 규칙» 속성을 더해 rules.json 의 기준값을 옮기고, 새 대화에서 어느 관문부터 볼지 물었다"
+      "self": "변화 판정의 지표 값을 원본에서 다시 세는 서브에이전트를 하나 더 만들어 새 대화에서 불렀다"
     }
   }
 }

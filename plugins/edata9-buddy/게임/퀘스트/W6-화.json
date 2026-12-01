@@ -1,42 +1,71 @@
 {
   "session": "W6-화",
-  "title": "차이를 믿기 전에: 세 가지 점검을 노트북으로 세운다",
-  "capture": "노트북 화면(슬라이더와 ①) · 보고서 HTML · 9절 iOS 대 Android의 ② 층화 비교",
+  "title": "내 정기 보고 모양의 폴더에 변화 판정 단계를 세운다",
+  "capture": "내 폴더의 변화 판정 페이지 · 기술 6의 대조 답 · 기술 8의 회의 답",
   "tiers": {
     "기본": {
-      "label": "statistical-analysis 스킬 · 그룹 비교 노트북 · HTML 보고서 · iOS 대 Android",
+      "label": "내 업무 모양의 작업 폴더 · 정답 파일 · 내 업무용 검증기 · change.py · judge.yaml · 검증 통과 뒤 게시",
       "checks": [
         {
           "type": "exists",
-          "path": "group-compare/.claude/skills/statistical-analysis/SKILL.md",
-          "label": "group-compare/.claude/skills/statistical-analysis/SKILL.md 가 없다 — 교안 3절"
-        },
-        {
-          "type": "contains",
-          "path": "group-compare/group_compare.py",
-          "text": "marimo",
-          "label": "group-compare/group_compare.py 가 없거나 marimo 노트북이 아니다 — 교안 6절"
+          "path": "my-analytics/.claude/skills/statistical-analysis/SKILL.md",
+          "label": "my-analytics/.claude/skills/statistical-analysis/SKILL.md 가 없다 — 교안 준비 2"
         },
         {
           "type": "exists",
-          "path": "group-compare/group_compare_report.html",
-          "label": "group_compare_report.html 이 없다 — 교안 8절"
+          "path": "my-analytics/workspace_*",
+          "label": "통신사 예시를 옮겨 둔 workspace_telco 가 없다 — 교안 기술 1(첫 문장만 내 업무로 바꿔 보낸다)"
         },
         {
-          "type": "any",
+          "type": "exists",
+          "path": "my-analytics/_정답/심은변화.md",
+          "label": "_정답/심은변화.md 가 없다 — 교안 기술 1(심은 변화는 이 파일에만 적게 한다)"
+        },
+        {
+          "type": "contains",
+          "path": "my-analytics/CLAUDE.md",
+          "text": "_정답",
+          "label": "CLAUDE.md 에 «_정답 폴더는 열지 않는다» 규칙이 없다 — 교안 기술 1"
+        },
+        {
+          "type": "exists",
+          "path": "my-analytics/tools/verify_*.py",
+          "label": "tools/ 에 내 업무용 검증기(verify_<업무>.py)가 없다 — 교안 기술 3"
+        },
+        {
+          "type": "exists",
+          "path": "my-analytics/pipeline/change.py",
+          "label": "pipeline/change.py 가 없다 — 교안 기술 4 · 5"
+        },
+        {
+          "type": "all",
           "of": [
-            {"type": "contains", "path": "group-compare/group_compare.py", "text": "iOS"},
-            {"type": "exists", "path": "group-compare/*iOS*.py"}
+            {"type": "contains", "path": "my-analytics/rules/judge.yaml", "text": "change:", "label": "judge.yaml 에 change 절이 없다"},
+            {"type": "contains", "path": "my-analytics/rules/judge.yaml", "text": "#", "label": "judge.yaml 기준값에 이유 주석이 없다"}
           ],
-          "label": "iOS 대 Android 비교를 돌린 흔적이 없다 — 교안 9절(맨 위 설정만 바꾼다)"
+          "label": "rules/judge.yaml 에 change 절과 기준값 주석이 없다 — 교안 기술 5"
+        },
+        {
+          "type": "json_ne",
+          "path": "my-analytics/site/data/snapshot_weekly.json",
+          "key": "modules.change",
+          "value": "False",
+          "label": "게시된 주간 스냅샷에 변화 판정이 없다 — 교안 기술 5(검증 통과 뒤 게시)"
+        },
+        {
+          "type": "json_ne",
+          "path": "my-analytics/site/data/verify_weekly.json",
+          "key": "ok",
+          "value": "False",
+          "label": "게시된 검증 결과가 통과(ok: true)가 아니다 — 교안 기술 3 · 5"
         }
       ]
     },
     "도전": {
-      "self": "설정을 바꿔 울산 고객 대 나머지 지역을 돌리고, 2절 ①의 다중 비교를 노트북의 결론과 비교했다"
+      "self": "기술 7을 «판정을 막는 기준 말고»로 다시 보내, 유의한 변화와 노이즈를 움직이는 기준 하나를 바꿔 보고 되돌린 뒤 judge.yaml에 주석을 남겼다"
     },
     "고수": {
-      "self": "그룹 컬럼과 지표 컬럼을 드롭다운으로 고르는 입력 상자를 노트북에 더했다"
+      "self": "늦게 확정되는 지표의 정의서에 성숙 기간과 근거를 넣고 다시 돌려, 변화 판정 페이지에서 «판단 보류»를 확인했다"
     }
   }
 }
