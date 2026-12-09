@@ -1,0 +1,55 @@
+{
+  "session": "W7-화",
+  "title": "12월 목표를 지금 속도로 달성하는지 대시보드가 답하게 한다",
+  "capture": "다듬은 목표 페이스의 첫 화면 · 기술 2 답의 «회의용 한 문장» · 기술 5 답의 고칠 후보 표",
+  "tiers": {
+    "기본": {
+      "label": "W49 적재 · targets.yaml · 스냅샷의 전망과 «왜 모자라나» · 사이드바의 목표 페이스 · 검증 통과",
+      "checks": [
+        {
+          "type": "exists",
+          "path": "my-analytics/incoming/2026-W49",
+          "label": "incoming/2026-W49 가 없다 — 교안 준비 1번 프롬프트(또는 시작 zip)"
+        },
+        {
+          "type": "exists",
+          "path": "my-analytics/rules/targets.yaml",
+          "label": "rules/targets.yaml 이 없다 — 교안 기술 3의 3-1(목표는 회사가 정한 값)"
+        },
+        {
+          "type": "json_ne",
+          "path": "my-analytics/site/data/snapshot_weekly.json",
+          "key": "forecast.target",
+          "value": "",
+          "label": "게시된 스냅샷에 전망(forecast · target)이 없다 — 3-1의 «run.py는 고쳐도 되니까 전망을 한 단계로»"
+        },
+        {
+          "type": "contains",
+          "path": "my-analytics/site/assets/common.js",
+          "text": "목표 페이스",
+          "label": "사이드바에 «목표 페이스»가 없다 — 교안 기술 3의 3-2"
+        },
+        {
+          "type": "json_ne",
+          "path": "my-analytics/site/data/snapshot_weekly.json",
+          "key": "forecast.why",
+          "value": "",
+          "label": "스냅샷 전망에 «왜 모자라나»가 없다 — 교안 기술 4(주문 수 × 객단가 · 고객 유형 · 채널)"
+        },
+        {
+          "type": "json_ne",
+          "path": "my-analytics/site/data/verify_weekly.json",
+          "key": "ok",
+          "value": "False",
+          "label": "주간 검증이 통과하지 않았다 — «검증에서 어긋난 항목을 보여 주고, 계산을 고쳐 다시 검증 · 게시해줘»"
+        }
+      ]
+    },
+    "도전": {
+      "self": "기술 5 — 여섯 조건으로 점검받아 정할 것을 정해 고치고 다시 점검했고, Vercel 주소에 다시 올려 폰으로 «전망 › 목표 페이스»를 봤다"
+    },
+    "고수": {
+      "self": "내 업무의 목표 하나에 «회의에서 말할 숫자»와 곱셈 분해를 정해, Claude에게 전망 방법 후보와 과거 오차를 받았다"
+    }
+  }
+}

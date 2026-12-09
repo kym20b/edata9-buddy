@@ -1,0 +1,55 @@
+{
+  "session": "W7-수",
+  "title": "남은 일정이 목표와의 차이를 얼마나 메우는지 대시보드가 답하게 한다",
+  "capture": "다듬은 일정과 영향의 첫 화면 · 기술 1 답의 «일정별 제안» 표 · 기술 3 뒤의 꼬리표",
+  "tiers": {
+    "기본": {
+      "label": "calendar.yaml 사전 예상 · 스냅샷의 일정 · 사이드바의 일정과 영향 · 잠금과 확인 기록 · 오늘 커밋 · 검증 통과",
+      "checks": [
+        {
+          "type": "exists",
+          "path": "my-analytics/rules/calendar.yaml",
+          "label": "rules/calendar.yaml 이 없다 — 교안 기술 2의 2-1(기획안을 사전 예상으로)"
+        },
+        {
+          "type": "json_ne",
+          "path": "my-analytics/site/data/snapshot_weekly.json",
+          "key": "calendar.events",
+          "value": "[]",
+          "label": "게시된 스냅샷에 일정(calendar · events)이 없다 — 2-1의 «run.py는 고쳐도 돼»"
+        },
+        {
+          "type": "contains",
+          "path": "my-analytics/site/assets/common.js",
+          "text": "일정과 영향",
+          "label": "사이드바에 «일정과 영향»이 없다 — 교안 기술 2의 2-2"
+        },
+        {
+          "type": "contains",
+          "path": "my-analytics/rules/calendar.yaml",
+          "text": "confirm",
+          "label": "calendar.yaml 에 확인 기록이 없다 — 교안 기술 3(«끝난 일정은 본문을 고치지 말고 확인 기록을 덧붙여줘»)"
+        },
+        {
+          "type": "git_commits_since",
+          "repo": "my-analytics",
+          "min": 1,
+          "label": "오늘 커밋이 없다 — 기술 3의 «기획전이 시작하기 전에 커밋해줘»(git 권한 요청은 Yes)"
+        },
+        {
+          "type": "json_ne",
+          "path": "my-analytics/site/data/verify_weekly.json",
+          "key": "ok",
+          "value": "False",
+          "label": "주간 검증이 통과하지 않았다 — «검증에서 어긋난 항목을 보여 주고, 계산을 고쳐 다시 검증 · 게시해줘»"
+        }
+      ]
+    },
+    "도전": {
+      "self": "기술 4 — 일정과 영향 페이지를 여섯 조건으로 점검받아 고치고 다시 점검했고, Vercel 주소에 다시 올려 두 페이지의 부족분이 같은지 봤다"
+    },
+    "고수": {
+      "self": "끝난 일정을 일부러 고쳐 run.py가 멈추는 것을 보고 되돌렸고, 내 업무 일정 하나의 근거 수준을 받았다"
+    }
+  }
+}

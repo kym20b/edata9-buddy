@@ -1,19 +1,19 @@
 {
   "session": "W6-금",
-  "title": "필요 표본 크기 단계를 더하고, 새 주 배치로 한 주기를 돌려 대시보드를 배포한다",
-  "capture": "배포 주소의 실험 현황(H-001 카드) · 새 배치 적재 뒤 변화 판정 페이지 · 이번 주 정리 아티팩트",
+  "title": "필요 표본 크기 단계를 세우고, 배포하고, 새 주 배치로 한 주기를 돈다 · PPT 양식 명세서 추출기",
+  "capture": "배포 주소의 실험 현황(필요 표본 크기) · 새 배치 적재 뒤 기여도 분석의 «다음 주 확인 사항» · 기술 8의 회의 문장 · 미니 프로젝트 ⑤의 한 장",
   "tiers": {
     "기본": {
-      "label": "sample_size.py · .vercelignore · site 배포 저장소 · 새 주 배치 · 포트폴리오 6주 카드",
+      "label": "sample_size.py · .vercelignore · site 배포 저장소 · 새 주 배치와 ingest 절 · 양식 명세서 추출기 배포 · 명세서로 만든 장표 · 포트폴리오 6주 카드",
       "checks": [
         {
           "type": "exists",
-          "path": "my-analytics*/pipeline/sample_size.py",
+          "path": "my-analytics/pipeline/sample_size.py",
           "label": "pipeline/sample_size.py 가 없다 — 교안 기술 1"
         },
         {
           "type": "exists",
-          "path": "my-analytics*/site/.vercelignore",
+          "path": "my-analytics/site/.vercelignore",
           "label": "site/.vercelignore 가 없다 — 교안 기술 3"
         },
         {
@@ -22,12 +22,41 @@
             {"type": "git_remote", "repo": "my-analytics/site", "contains": "github.com"},
             {"type": "git_remote", "repo": "my-analytics-site", "contains": "github.com"}
           ],
-          "label": "site 폴더가 GitHub에 올라가 있지 않다 — 교안 기술 4의 ①"
+          "label": "대시보드 site 폴더가 GitHub에 올라가 있지 않다 — 교안 기술 3의 순서 표 ①"
         },
         {
           "type": "exists",
-          "path": "my-analytics*/incoming/2026-W02",
-          "label": "incoming/2026-W02 가 없다 — 교안 기술 5(배치 zip을 my-analytics 에 푼다)"
+          "path": "my-analytics/incoming/2026-W49",
+          "label": "incoming/2026-W49 가 없다 — 교안 기술 4"
+        },
+        {
+          "type": "contains",
+          "path": "my-analytics/rules/gates.yaml",
+          "text": "ingest:",
+          "label": "rules/gates.yaml 에 적재 계약(ingest 절)이 없다 — 교안 기술 4"
+        },
+        {
+          "type": "exists",
+          "path": "ppt-spec/api/extract.py",
+          "label": "ppt-spec/api/extract.py 가 없다 — 교안 미니 프로젝트 ①"
+        },
+        {
+          "type": "contains",
+          "path": "ppt-spec/.gitignore",
+          "text": "pptx",
+          "label": "ppt-spec/.gitignore 에 pptx 가 없다 — 양식이 저장소에 올라갈 수 있다(미니 프로젝트 ④)"
+        },
+        {
+          "type": "git_remote",
+          "repo": "ppt-spec",
+          "contains": "github.com",
+          "label": "ppt-spec 이 GitHub에 올라가 있지 않다 — 교안 미니 프로젝트 ④"
+        },
+        {
+          "type": "glob_min",
+          "pattern": "ppt-use/*.pptx",
+          "min": 2,
+          "label": "ppt-use 에 양식 원본과 만든 장표가 함께 있지 않다 — 교안 미니 프로젝트 ⑤"
         },
         {
           "type": "json_list",
@@ -42,10 +71,10 @@
       ]
     },
     "도전": {
-      "self": "기술 2의 «먼저 채울 것» 기준값을 모두 내 근거로 채웠다(값은 그대로)"
+      "self": "기술 2에서 «근거가 없거나 약한 값»으로 나온 기준값을 모두 내 근거로 채웠다(값은 그대로)"
     },
     "고수": {
-      "self": "배포 주소의 접근 보호나 내보낼 스냅샷 필드를 정해 적용하고 배포 주소에서 확인했다"
+      "self": "내 회사 양식으로 명세서를 뽑고, 그 양식과 내 업무 데이터로 장표 한 장을 만들었다. 배포 주소에 접근 보호를 걸었다"
     }
   }
 }
