@@ -1,0 +1,54 @@
+{
+  "session": "W7-목",
+  "title": "이번 주 대응을 정해 목표와의 차이를 얼마나 줄이는지 보이고, 다음 주에 볼 성공 기준을 미리 등록한다",
+  "capture": "다듬은 이슈와 대응안의 첫 화면 · 기술 1 답의 이슈 후보 표 · 기술 3 답의 성공 기준",
+  "tiers": {
+    "기본": {
+      "label": "plan.yaml 대응안 · 스냅샷의 이슈와 대응 · 사이드바의 이슈와 대응안 · 성공 기준 사전 등록 · 오늘 커밋 · 검증 통과",
+      "checks": [
+        {
+          "type": "exists",
+          "path": "my-analytics/rules/plan.yaml",
+          "label": "rules/plan.yaml 이 없다 — 교안 기술 2의 2-1(담당자와 정한 대응안 둘)"
+        },
+        {
+          "type": "json_ne",
+          "path": "my-analytics/site/data/snapshot_weekly.json",
+          "key": "plan",
+          "value": "",
+          "label": "게시된 스냅샷에 대응(plan)이 없다 — 2-1의 «매주 배치를 돌릴 때 효과도 같이 계산되게»"
+        },
+        {
+          "type": "contains",
+          "path": "my-analytics/site/assets/common.js",
+          "text": "이슈와 대응안",
+          "label": "사이드바에 «이슈와 대응안»이 없다 — 교안 기술 2의 2-2"
+        },
+        {
+          "type": "exists",
+          "path": "my-analytics/records/plan/*.json",
+          "label": "records/plan/ 에 사전 등록한 기록이 없다 — 교안 기술 3의 둘째 프롬프트"
+        },
+        {
+          "type": "git_commits_since",
+          "repo": "my-analytics",
+          "min": 1,
+          "label": "오늘 커밋이 없다 — 기술 3의 «검증 · 게시까지 돌리고 커밋해줘»(git 권한 요청은 Yes)"
+        },
+        {
+          "type": "json_ne",
+          "path": "my-analytics/site/data/verify_weekly.json",
+          "key": "ok",
+          "value": "False",
+          "label": "주간 검증이 통과하지 않았다 — «검증에서 어긋난 항목을 보여 주고, 계산을 고쳐 다시 검증 · 게시해줘»"
+        }
+      ]
+    },
+    "도전": {
+      "self": "기술 4 — 이슈와 대응안을 여섯 조건으로 점검받아 고치고 다시 점검했고, 커밋한 뒤 Vercel 주소에 다시 올려 세 페이지가 같은 용어를 쓰는지 봤다"
+    },
+    "고수": {
+      "self": "등록한 성공 기준을 일부러 바꿔 run.py가 멈추는 것을 보고 되돌렸고, 내 팀의 목표 숫자로 지표 하나의 매출 영향 식을 받았다"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "session": "W7-금",
+  "title": "지난주 대응이 통하지 않았을 때, 대시보드에서 AI에게 다음 방안을 받는다",
+  "capture": "주간 리뷰의 첫 화면 · 제안 카드 · 제안 대시보드의 첫 화면",
+  "tiers": {
+    "기본": {
+      "label": "W50 적재 · 사이드바의 주간 리뷰 · 제안 규칙 · 버튼과 연결 서버 · 승인 기록 · 제안 대시보드 · 오늘 커밋 · 검증 통과 · 포트폴리오 7주 카드",
+      "checks": [
+        {
+          "type": "exists",
+          "path": "my-analytics/incoming/2026-W50",
+          "label": "incoming/2026-W50 이 없다 — 교안 준비 2번(W7_금_표준배치_2026-W50.zip)"
+        },
+        {
+          "type": "contains",
+          "path": "my-analytics/site/assets/common.js",
+          "text": "주간 리뷰",
+          "label": "사이드바에 «주간 리뷰»가 없다 — 교안 기술 1"
+        },
+        {
+          "type": "any",
+          "of": [
+            {"type": "exists", "path": "my-analytics/rules/*propos*"},
+            {"type": "exists", "path": "my-analytics/rules/*제안*"}
+          ],
+          "label": "rules/ 에 제안 규칙 파일이 없다 — 교안 기술 3"
+        },
+        {
+          "type": "exists",
+          "path": "my-analytics/*.bat",
+          "label": "연결 서버를 켜는 더블클릭 파일(.bat)이 없다 — 교안 기술 4의 «서버는 더블클릭할 파일 하나로 켜지게»"
+        },
+        {
+          "type": "exists",
+          "path": "my-analytics/site/proposal/index.html",
+          "label": "site/proposal/ 제안 대시보드가 없다 — 교안 기술 5"
+        },
+        {
+          "type": "any",
+          "of": [
+            {"type": "exists", "path": "my-analytics/records/proposal/*.json"},
+            {"type": "exists", "path": "my-analytics/site/data/proposal/*.json"}
+          ],
+          "label": "승인한 제안의 기록이 없다 — 기술 5를 마친 뒤 버튼 → «이 계획으로 진행»을 한 번 누른다"
+        },
+        {
+          "type": "git_commits_since",
+          "repo": "my-analytics",
+          "min": 1,
+          "label": "오늘 커밋이 없다 — «커밋은 네가 해줘. git 권한 요청이 뜨면 허락할게»"
+        },
+        {
+          "type": "json_ne",
+          "path": "my-analytics/site/data/verify_weekly.json",
+          "key": "ok",
+          "value": "False",
+          "label": "주간 검증이 통과하지 않았다 — «검증에서 어긋난 항목을 보여 주고, 계산을 고쳐 다시 검증 · 게시해줘»"
+        },
+        {
+          "type": "json_list",
+          "path": "portfolio/portfolio.json",
+          "key": "cards",
+          "min": 7,
+          "nonempty": ["judgment"],
+          "label": "포트폴리오에 «내가 내린 판단»이 든 카드가 일곱보다 적다 — 교안 «포트폴리오 7주 카드»"
+        }
+      ]
+    },
+    "도전": {
+      "self": "기술 6 — Claude가 Playwright로 두 화면을 찍어 여섯 조건으로 점검 · 고치고 끝까지 눌러 봤고, Vercel 주소에 다시 올려 폰으로 «마지막으로 승인한 제안»을 열었다"
+    },
+    "고수": {
+      "self": "내 팀의 읽는 사람과 방안 갈래 하나를 정해, 제안 규칙의 바꿀 말 표와 방안 후보 식을 받았다"
+    }
+  }
+}

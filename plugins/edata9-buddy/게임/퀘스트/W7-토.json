@@ -1,0 +1,46 @@
+{
+  "session": "W7-토",
+  "title": "내 도메인에 이번 주 다섯 화면을 붙인다",
+  "capture": "내 도메인의 주간 리뷰 첫 화면 · 제안 대시보드 첫 화면 · 7단계의 대조 결과",
+  "tiers": {
+    "기본": {
+      "label": "내 도메인 폴더에 대응안과 사전 등록 · 다음 주기 배치와 심은 결과 · 승인 기록 · 제안 대시보드",
+      "checks": [
+        {
+          "type": "exists",
+          "path": "my-analytics-*/rules/plan.yaml",
+          "label": "내 도메인 폴더(my-analytics-(업무))에 rules/plan.yaml 이 없다 — 교안 1단계(가져오기) · 4단계(대응안)"
+        },
+        {
+          "type": "exists",
+          "path": "my-analytics-*/records/plan/*.json",
+          "label": "내 도메인 폴더에 사전 등록한 기록(records/plan/)이 없다 — 교안 4단계"
+        },
+        {
+          "type": "exists",
+          "path": "my-analytics-*/_정답/*",
+          "label": "내 도메인 폴더에 _정답/ 이 없다 — 교안 5단계 배치 카드(새 대화)"
+        },
+        {
+          "type": "any",
+          "of": [
+            {"type": "exists", "path": "my-analytics-*/records/proposal/*.json"},
+            {"type": "exists", "path": "my-analytics-*/site/data/proposal/*.json"}
+          ],
+          "label": "내 도메인 폴더에 승인한 제안의 기록이 없다 — 교안 6단계(버튼 → «이 계획으로 진행»)"
+        },
+        {
+          "type": "exists",
+          "path": "my-analytics-*/site/proposal/index.html",
+          "label": "내 도메인 폴더에 제안 대시보드(site/proposal/)가 없다 — 교안 1단계에서 가져오고 6단계에서 승인"
+        }
+      ]
+    },
+    "도전": {
+      "self": "7단계 — 리뷰의 통과 · 미달을 심은 결과와 대조했고, Playwright로 두 화면을 점검해 고친 뒤 나가는 파일을 점검하고 배포했다"
+    },
+    "고수": {
+      "self": "포트폴리오 7주 카드를 내 도메인 제안 대시보드로 바꾸고, 판단 문장을 내 업무로 고쳤다"
+    }
+  }
+}
