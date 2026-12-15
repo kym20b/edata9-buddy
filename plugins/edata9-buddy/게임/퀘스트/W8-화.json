@@ -1,0 +1,121 @@
+{
+  "session": "W8-화",
+  "title": "대시보드를 팀장이 매주 받아 보는 회사 보고 화면으로",
+  "capture": "개요의 고치기 전후 · 고른 시안 · 휴대폰으로 연 배포 주소",
+  "tiers": {
+    "기본": {
+      "label": "before 그림 · 시안 · brand.yaml(색 · 금액 표기 · 이름 사전) · 보는 사람 단추 · after 그림 · 오늘 커밋",
+      "checks": [
+        {
+          "type": "glob_min",
+          "pattern": "my-analytics/docs/screenshots/before-*.png",
+          "min": 1,
+          "label": "docs/screenshots 에 before- 그림이 없다 — 걸음 1(Playwright가 없으면 «Playwright와 브라우저를 설치해줘»)"
+        },
+        {
+          "type": "glob_min",
+          "pattern": "my-analytics/docs/drafts/*/",
+          "min": 2,
+          "label": "docs/drafts 에 시안 폴더가 둘 이상 없다 — 걸음 2는 새 대화에서(한도 안내가 뜨면 시안 둘로)"
+        },
+        {
+          "type": "exists",
+          "path": "my-analytics/rules/brand.yaml",
+          "label": "rules/brand.yaml 이 없다 — 걸음 3(«site/assets는 이번 주에 고쳐도 돼»)"
+        },
+        {
+          "type": "any",
+          "of": [
+            {
+              "type": "contains",
+              "path": "my-analytics/rules/brand.yaml",
+              "text": "money"
+            },
+            {
+              "type": "contains",
+              "path": "my-analytics/rules/brand.yaml",
+              "text": "억"
+            }
+          ],
+          "label": "brand.yaml 에 금액 표기 규칙이 없다 — 걸음 4"
+        },
+        {
+          "type": "any",
+          "of": [
+            {
+              "type": "glob_min",
+              "pattern": "my-analytics/site/assets/brand*",
+              "min": 1
+            },
+            {
+              "type": "glob_min",
+              "pattern": "my-analytics/site/brand*",
+              "min": 1
+            }
+          ],
+          "label": "site 에 브랜드에서 만든 스타일 파일이 없다 — 걸음 3 · 5(이름이 다르면 화면 캡처로 확인)"
+        },
+        {
+          "type": "any",
+          "of": [
+            {
+              "type": "contains",
+              "path": "my-analytics/rules/brand.yaml",
+              "text": "names"
+            },
+            {
+              "type": "contains",
+              "path": "my-analytics/rules/brand.yaml",
+              "text": "사전"
+            }
+          ],
+          "label": "brand.yaml 에 업무 이름 사전이 없다 — 걸음 6"
+        },
+        {
+          "type": "any",
+          "of": [
+            {
+              "type": "contains",
+              "path": "my-analytics/site/brand.js",
+              "text": "보는 사람"
+            },
+            {
+              "type": "contains",
+              "path": "my-analytics/site/assets/common.js",
+              "text": "보는 사람"
+            },
+            {
+              "type": "contains",
+              "path": "my-analytics/site/assets/brand.js",
+              "text": "보는 사람"
+            },
+            {
+              "type": "contains",
+              "path": "my-analytics/site/assets/brand-data.js",
+              "text": "보는 사람"
+            }
+          ],
+          "label": "«보는 사람 · 만드는 사람» 단추를 찾지 못했다 — 걸음 6(파일 이름이 다르면 화면 캡처로 확인)"
+        },
+        {
+          "type": "glob_min",
+          "pattern": "my-analytics/docs/screenshots/after-*.png",
+          "min": 1,
+          "label": "docs/screenshots 에 after- 그림이 없다 — 걸음 7(1걸음과 같은 대화에서, 새 대화면 1걸음 점검표를 붙여 넣고)"
+        },
+        {
+          "type": "git_commits_since",
+          "repo": "my-analytics",
+          "min": 1,
+          "label": "오늘 커밋이 없다 — 걸음 7의 «숫자 대조를 돌리고 커밋해줘»"
+        }
+      ]
+    },
+    "도전": {
+      "self": "선택 미션 하나 — 작업대에서 프롬프트를 바꿔 보내고(우리 회사 브랜드 · 시안 하나 더 · 원칙 줄 빼 보기 · 받는 사람 바꾸기), 결과에서 볼 것을 확인했다"
+    },
+    "고수": {
+      "self": "우리 회사 브랜드 가이드와 보고서 표기 규정을 brand.yaml에 넣고, 판정색 · 차트 계열색은 따로 둔 채 다크 대비까지 확인했다"
+    }
+  }
+}
