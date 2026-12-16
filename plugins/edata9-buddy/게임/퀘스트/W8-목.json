@@ -1,0 +1,58 @@
+{
+  "session": "W8-목",
+  "title": "보고서를 팀장의 메일함과 디스코드로 보낸다",
+  "capture": "휴대폰 Gmail 앱에서 연 보고 메일 · 디스코드 채널의 보고 글 · 5걸음 답의 알림",
+  "tiers": {
+    "기본": {
+      "label": "발송 단계 · 메일 미리보기 · 디스코드 설정 · 비밀은 파일 밖 · 오늘 커밋",
+      "checks": [
+        {
+          "type": "any",
+          "of": [
+            {"type": "glob_min", "pattern": "my-analytics/pipeline/*send*.py", "min": 1},
+            {"type": "glob_min", "pattern": "my-analytics/pipeline/*mail*.py", "min": 1},
+            {"type": "glob_min", "pattern": "my-analytics/tools/*send*.py", "min": 1},
+            {"type": "glob_min", "pattern": "my-analytics/tools/*mail*.py", "min": 1}
+          ],
+          "label": "메일을 보내는 파일이 없다 — 걸음 2(«설계대로 메일 보내는 단계를 만들어줘»)"
+        },
+        {
+          "type": "glob_min",
+          "pattern": "my-analytics/out/outbox/*.eml",
+          "min": 1,
+          "label": "out/outbox 에 .eml 미리보기가 없다 — 걸음 2의 «기본은 미리보기: 보내지 않고 out/outbox/ 에 메일 파일을 만든다»"
+        },
+        {
+          "type": "any",
+          "of": [
+            {"type": "contains", "path": "my-analytics/rules/report.yaml", "text": "discord"},
+            {"type": "contains", "path": "my-analytics/rules/report.yaml", "text": "MESSENGER_WEBHOOK_URL"}
+          ],
+          "label": "report.yaml 에 디스코드 설정이 없다 — 걸음 4(«디스코드는 report.yaml에서 켠 사람만 보내고»)"
+        },
+        {
+          "type": "absent",
+          "patterns": [
+            "my-analytics/rules/*.yaml",
+            "my-analytics/pipeline/*.py",
+            "my-analytics/tools/*.py"
+          ],
+          "text": "discord.com/api/webhooks/",
+          "label": "파일에 디스코드 웹후크 주소가 적혀 있다 — 지우고 웹후크를 새로 만든 뒤 환경 변수 MESSENGER_WEBHOOK_URL 에만 넣는다"
+        },
+        {
+          "type": "git_commits_since",
+          "repo": "my-analytics",
+          "min": 1,
+          "label": "오늘 커밋이 없다 — 걸음 5의 «미리보기를 한 번 더 만들고 커밋해줘»(새 브랜치면 «w8-send 브랜치를 master에 합쳐줘»)"
+        }
+      ]
+    },
+    "도전": {
+      "self": "같은 주를 «사유를 적어 정정 발송해줘»로 다시 보내고, 제목의 [정정] 표시와 발송 기록에 사유가 남았는지 확인했다"
+    },
+    "고수": {
+      "self": "우리 회사 메신저(Slack · Teams) 웹훅 모양으로 메시지를 바꾼 미리보기를 받고, 받는 사람 · 참조 · 제목 규칙을 우리 팀 실제 보고에 맞춰 report.yaml을 고친 뒤 5걸음의 멈춤 시험을 다시 돌려 받는 사람 0통을 확인했다"
+    }
+  }
+}
