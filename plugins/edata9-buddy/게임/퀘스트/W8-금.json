@@ -1,0 +1,51 @@
+{
+  "session": "W8-금",
+  "title": "원본 파일에서 팀장의 메일함까지, 만든 과정을 정리하고 내 업무로 옮긴다",
+  "capture": "예약이 보낸 보고 메일 · docs/전체_흐름.html 화면 · 5걸음의 설계 표",
+  "tiers": {
+    "기본": {
+      "label": "명령 하나 · 실행 기록 둘 · 한 장 지도 · 비밀은 파일 밖",
+      "checks": [
+        {
+          "type": "any",
+          "of": [
+            {"type": "glob_min", "pattern": "my-analytics/tools/*cycle*.py", "min": 1},
+            {"type": "glob_min", "pattern": "my-analytics/pipeline/*cycle*.py", "min": 1},
+            {"type": "glob_min", "pattern": "my-analytics/*cycle*.py", "min": 1}
+          ],
+          "label": "전체를 한 번에 돌리는 파일이 없다 — 걸음 1(«tools/run_cycle.py 하나로 돌리고»)"
+        },
+        {
+          "type": "glob_min",
+          "pattern": "my-analytics/out/run_log/*",
+          "min": 2,
+          "label": "out/run_log 에 실행 기록이 둘이 안 된다 — 걸음 1에서 한 번, 걸음 2의 시험 예약이 한 번 남긴다"
+        },
+        {
+          "type": "glob_min",
+          "pattern": "my-analytics/docs/*.html",
+          "min": 1,
+          "label": "docs 에 전체 과정 지도가 없다 — 걸음 4(«docs/전체_흐름.html 파일 하나로 열리게 해»)"
+        },
+        {
+          "type": "absent",
+          "patterns": [
+            "my-analytics/rules/*.yaml",
+            "my-analytics/pipeline/*.py",
+            "my-analytics/tools/*",
+            "my-analytics/docs/*.html",
+            "my-analytics/out/run_log/*"
+          ],
+          "text": "discord.com/api/webhooks/",
+          "label": "파일에 디스코드 웹후크 주소가 적혀 있다 — 지우고 웹후크를 새로 만든 뒤 환경 변수 MESSENGER_WEBHOOK_URL 에만 넣는다"
+        }
+      ]
+    },
+    "도전": {
+      "self": "메일의 «성공 기준 달성» 숫자도 3걸음 프롬프트로 원본까지 거슬러 올라가고, 사람이 정한 값이 무엇이었는지 찾아 팀장에게 할 대답을 내 말로 해 봤다"
+    },
+    "고수": {
+      "self": "교안 «내 업무로 바꿔 보내기»로 만든 프롬프트로 내 업무의 설계를 받고, 사람이 먼저 정할 것 가운데 위 세 개에 내 답을 정했다"
+    }
+  }
+}
