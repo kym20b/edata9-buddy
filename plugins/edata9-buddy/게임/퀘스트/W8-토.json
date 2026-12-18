@@ -1,0 +1,83 @@
+{
+  "session": "W8-토",
+  "title": "내 업무의 대시보드를, 팀장이 받아 보는 보고까지 완성한다",
+  "capture": "내 업무의 보고서 1쪽 · 메일 미리보기 · 한 장 지도",
+  "tiers": {
+    "최소": {
+      "label": "내 업무 폴더에 회사 화면 · 보고서 PDF · 비밀은 파일 밖 (1~3걸음)",
+      "checks": [
+        {
+          "type": "exists",
+          "path": "my-analytics-*/rules/brand.yaml",
+          "label": "내 업무 폴더(my-analytics-(업무))에 rules/brand.yaml 이 없다 — 걸음 2(회사 화면)"
+        },
+        {
+          "type": "absent",
+          "patterns": ["my-analytics-*/rules/brand.yaml"],
+          "text": "누리핏",
+          "label": "내 업무 폴더의 brand.yaml 이 이커머스 값(누리핏) 그대로다 — 걸음 2에서 회사 · 팀 · 받는 사람을 내 업무로 정해 보낸다"
+        },
+        {
+          "type": "exists",
+          "path": "my-analytics-*/out/*.pdf",
+          "label": "내 업무 폴더의 out/ 에 보고서 PDF가 없다 — 걸음 3(A4 보고서)"
+        },
+        {
+          "type": "absent",
+          "patterns": [
+            "my-analytics-*/rules/*.yaml",
+            "my-analytics-*/pipeline/*.py",
+            "my-analytics-*/tools/*",
+            "my-analytics-*/docs/*.html",
+            "my-analytics-*/out/run_log/*"
+          ],
+          "text": "discord.com/api/webhooks/",
+          "label": "내 업무 폴더의 파일에 디스코드 웹후크 주소가 적혀 있다 — 지우고 웹후크를 새로 만든 뒤 환경 변수 MESSENGER_WEBHOOK_URL 에만 넣는다"
+        }
+      ]
+    },
+    "기본": {
+      "label": "걸음 4~6 — 명령 하나 · 메일 미리보기 · 실행 기록 · 이커머스 흔적 없음 · 한 장 지도",
+      "checks": [
+        {
+          "type": "any",
+          "of": [
+            {"type": "exists", "path": "my-analytics-*/tools/*cycle*.py"},
+            {"type": "exists", "path": "my-analytics-*/pipeline/*cycle*.py"},
+            {"type": "exists", "path": "my-analytics-*/*cycle*.py"}
+          ],
+          "label": "내 업무 폴더에 전체를 한 번에 돌리는 파일이 없다 — 걸음 4(메일과 명령 하나)"
+        },
+        {
+          "type": "exists",
+          "path": "my-analytics-*/out/outbox/*.eml",
+          "label": "내 업무 폴더의 out/outbox 에 메일 미리보기(.eml)가 없다 — 걸음 4(기본은 미리보기)"
+        },
+        {
+          "type": "exists",
+          "path": "my-analytics-*/out/run_log/*",
+          "label": "내 업무 폴더의 out/run_log 에 실행 기록이 없다 — 걸음 4에서 명령 하나를 끝까지 돌린다"
+        },
+        {
+          "type": "absent",
+          "patterns": [
+            "my-analytics-*/rules/*.yaml",
+            "my-analytics-*/site/*.html",
+            "my-analytics-*/site/assets/brand-data.js",
+            "my-analytics-*/docs/*.html"
+          ],
+          "text": "누리핏",
+          "label": "내 업무 폴더의 규칙 · 화면 · 지도에 이커머스 이름(누리핏)이 남아 있다 — 걸음 5 ①"
+        },
+        {
+          "type": "exists",
+          "path": "my-analytics-*/docs/*.html",
+          "label": "내 업무 폴더의 docs 에 한 장 지도가 없다 — 걸음 6(docs/전체_흐름.html)"
+        }
+      ]
+    },
+    "도전": {
+      "self": "받는 사람과 알림 받는 사람을 내 Gmail로 바꿔 한 번만 --send로 받아 휴대폰에서 결론과 숫자 셋이 첫 화면에 들어오는지 봤다, 또는 수업 디스코드 #보고-모음에 PDF를 올리고 다른 사람의 보고서 첫 줄을 읽어 봤다"
+    }
+  }
+}
